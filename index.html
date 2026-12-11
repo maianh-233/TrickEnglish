@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tab mới</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      color: #202124;
+      font: 14px "Segoe UI", system-ui, Arial, sans-serif;
+      cursor: default;
+      user-select: none;
+    }
+
+    /* ---------- Thanh tab ---------- */
+    .tabbar {
+      display: flex;
+      align-items: flex-end;
+      height: 42px;
+      padding: 0 8px;
+      background: #dee1e6;
+    }
+    .tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 240px;
+      height: 34px;
+      padding: 0 10px 0 14px;
+      border-radius: 10px 10px 0 0;
+      background: #fff;
+      font-size: 12px;
+    }
+    .tab .fav {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: conic-gradient(#4f8ef7 0 25%, #34a853 0 50%, #fbbc04 0 75%, #ea4335 0);
+    }
+    .tab .name { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .tab .x, .newtab {
+      display: grid; place-items: center;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      color: #5f6368;
+      font-size: 14px;
+    }
+    .tab .x:hover, .newtab:hover { background: #e8eaed; }
+    .newtab { margin: 0 0 7px 6px; font-size: 18px; }
+    .winbtns { margin-left: auto; display: flex; align-self: stretch; }
+    .winbtns span {
+      display: grid; place-items: center;
+      width: 46px;
+      color: #3c4043;
+      font-size: 13px;
+    }
+    .winbtns span:hover { background: #cfd2d7; }
+    .winbtns span.close:hover { background: #e81123; color: #fff; }
+
+    /* ---------- Thanh địa chỉ ---------- */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 46px;
+      padding: 0 8px;
+      border-bottom: 1px solid #e3e3e3;
+    }
+    .ico {
+      display: grid; place-items: center;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      color: #5f6368;
+      font-size: 17px;
+    }
+    .ico:hover { background: #f1f3f4; }
+    .omnibox {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 34px;
+      margin: 0 6px;
+      padding: 0 14px;
+      border-radius: 17px;
+      background: #f1f3f4;
+      color: #5f6368;
+    }
+    .omnibox:hover { background: #e8eaed; }
+    .avatar {
+      width: 26px; height: 26px; margin: 0 4px;
+      border-radius: 50%;
+      background: #8ab4f8;
+    }
+
+    /* ---------- Trang tab mới ---------- */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 16vh;
+    }
+    .logo {
+      margin-bottom: 28px;
+      font-size: 64px;
+      font-weight: 600;
+      letter-spacing: -2px;
+    }
+    .logo b:nth-child(1) { color: #4f8ef7; }
+    .logo b:nth-child(2) { color: #ea4335; }
+    .logo b:nth-child(3) { color: #fbbc04; }
+    .logo b:nth-child(4) { color: #4f8ef7; }
+    .logo b:nth-child(5) { color: #34a853; }
+    .logo b:nth-child(6) { color: #ea4335; }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: min(90vw, 580px);
+      height: 48px;
+      padding: 0 18px;
+      border: 1px solid #dfe1e5;
+      border-radius: 24px;
+      box-shadow: 0 1px 6px #20212924;
+      color: #9aa0a6;
+      font-size: 16px;
+      cursor: text;
+    }
+    .search:hover { box-shadow: 0 2px 10px #20212936; }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(5, 112px);
+      gap: 8px;
+      margin-top: 36px;
+    }
+    .tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 4px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .tile:hover { background: #f1f3f4; }
+    .tile i {
+      display: grid; place-items: center;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: #f1f3f4;
+      font-style: normal;
+      font-size: 22px;
+    }
+    .tile:hover i { background: #e8eaed; }
+  </style>
+</head>
+<body>
+  <!-- Thanh tab -->
+  <div class="tabbar">
+    <div class="tab">
+      <span class="fav"></span>
+      <span class="name">Tab mới</span>
+      <span class="x">✕</span>
+    </div>
+    <span class="newtab">+</span>
+    <div class="winbtns">
+      <span>—</span><span>☐</span><span class="close">✕</span>
+    </div>
+  </div>
+
+  <!-- Thanh địa chỉ -->
+  <div class="toolbar">
+    <span class="ico">←</span>
+    <span class="ico">→</span>
+    <span class="ico">⟳</span>
+    <div class="omnibox">🔍 <span>Tìm kiếm hoặc nhập địa chỉ web</span></div>
+    <span class="ico">☆</span>
+    <span class="avatar"></span>
+    <span class="ico">⋮</span>
+  </div>
+
+  <!-- Trang tab mới -->
+  <main>
+    <div class="logo"><b>S</b><b>e</b><b>a</b><b>r</b><b>c</b><b>h</b></div>
+    <div class="search">🔍 <span>Tìm kiếm trên web hoặc nhập URL</span></div>
+    <div class="tiles">
+      <div class="tile"><i>▶</i>Video</div>
+      <div class="tile"><i>✉</i>Mail</div>
+      <div class="tile"><i>🗺</i>Bản đồ</div>
+      <div class="tile"><i>📰</i>Tin tức</div>
+      <div class="tile"><i>＋</i>Thêm lối tắt</div>
+    </div>
+  </main>
+
+  <script>
+    // 👉 Dán link Google Drive của bạn vào đây:
+    const DRIVE_LINK = "https://drive.google.com/drive/folders/1rvk0rPqNRr2NH89CnSns5ohl5iXXZpfp?usp=drive_link";
+
+    let opened = false;
+    function troll() {
+      if (opened) return;
+      opened = true;
+      setTimeout(() => (opened = false), 800); // tránh mở nhiều tab cùng lúc
+      const w = window.open(DRIVE_LINK, "_blank");
+      if (w) w.opener = null;
+      else location.href = DRIVE_LINK; // nếu bị chặn popup thì mở ngay tab này
+    }
+
+    // Nhấn bất cứ đâu hoặc gõ phím bất kỳ => mở link
+    document.addEventListener("click", troll);
+    document.addEventListener("keydown", troll);
+  </script>
+</body>
+</html>
